@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voces del Mundo | Poemas Multiculturales</title>
+    <style>
+        /* Reset y estilos base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+        
+        body {
+            background-color: #f9f5f0;
+            color: #333;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #5e2b45, #3a1a2a);
+            color: #fff;
+            padding: 30px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .tagline {
+            font-style: italic;
+            opacity: 0.9;
+        }
+        
+        /* Navegación */
+        nav {
+            background-color: #3a1a2a;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        nav ul li {
+            margin: 0 15px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+            padding: 5px 0;
+            border-bottom: 2px solid transparent;
+        }
+        
+        nav ul li a:hover {
+            color: #e8c7b4;
+            border-bottom: 2px solid #e8c7b4;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1518655048521-f130df041f66?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        /* Sección de poemas */
+        .section-title {
+            text-align: center;
+            margin: 60px 0 40px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: #5e2b45;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 3px;
+            background: #e8c7b4;
+            bottom: -10px;
+            left: 25%;
+        }
+        
+        .poems-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .poem-card {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 4px solid #5e2b45;
+        }
+        
+        .poem-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .poem-title {
+            font-size: 1.5rem;
+            color: #5e2b45;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .poem-author {
+            font-style: italic;
+            color: #7a6a5f;
+            margin-bottom: 20px;
+            display: block;
+            font-size: 0.9rem;
+        }
+        
+        .poem-text {
+            white-space: pre-line;
+            margin-bottom: 20px;
+            line-height: 2;
+        }
+        
+        .poem-culture {
+            display: inline-block;
+            background-color: #e8c7b4;
+            color: #3a1a2a;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        /* Sección de culturas */
+        .cultures {
+            background-color: #3a1a2a;
+            color: white;
+            padding: 60px 0;
+        }
+        
+        .cultures-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .culture-card {
+            text-align: center;
+            padding: 20px;
+            transition: transform 0.3s;
+        }
+        
+        .culture-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .culture-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #e8c7b4;
+        }
+        
+        .culture-name {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Sección de suscripción */
+        .newsletter {
+            background-color: #e8c7b4;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .newsletter h2 {
+            color: #3a1a2a;
+            margin-bottom: 20px;
+        }
+        
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            color: #5e2b45;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            font-size: 1rem;
+        }
+        
+        .newsletter-form button {
+            background-color: #5e2b45;
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .newsletter-form button:hover {
+            background-color: #3a1a2a;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #2a121b;
+            color: white;
+            padding: 60px 0 20px;
+            text-align: center;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links li {
+            margin: 0 15px;
+        }
+        
+        .footer-links a {
+            color: #e8c7b4;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            margin-top: 30px;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2rem;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .hero {
+                height: 300px;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .poems-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form input,
+            .newsletter-form button {
+                width: 100%;
+                border-radius: 4px;
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">Voces del Mundo</div>
+            <div class="tagline">Poemas que unen culturas</div>
+        </div>
+    </header>
+
+    <!-- Navegación -->
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#poemas">Poemas</a></li>
+                <li><a href="#culturas">Culturas</a></li>
+                <li><a href="#autores">Autores</a></li>
+                <li><a href="#sobre-nosotros">Sobre Nosotros</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Descubre la belleza de la poesía multicultural</h1>
+            <p>Una colección de poemas que celebran la diversidad y conectan corazones a través de las fronteras</p>
+        </div>
+    </section>
+
+    <!-- Sección de poemas -->
+    <section id="poemas" class="container">
+        <div class="section-title">
+            <h2>Poemas Destacados</h2>
+            <p>Voces de diferentes rincones del mundo</p>
+        </div>
+        
+        <div class="poems-container">
+            <div class="poem-card">
+                <h3 class="poem-title">El Canto del Colibrí</h3>
+                <span class="poem-author">Por Nezahualcóyotl (México, 1402-1472)</span>
+                <div class="poem-text">
+                    ¿Acaso en verdad se vive en la tierra?
+                    No para siempre en la tierra,
+                    sólo un poco aquí.
+                    Aunque sea de jade se quiebra,
+                    aunque sea de oro se rompe,
+                    aunque sea plumaje de quetzal se desgarra.
+                    No para siempre en la tierra,
+                    sólo un poco aquí.
+                </div>
+                <span class="poem-culture">Poesía Náhuatl</span>
+            </div>
+            
+            <div class="poem-card">
+                <h3 class="poem-title">El León y el Cazador</h3>
+                <span class="poem-author">Por Matsuo Bashō (Japón, 1644-1694)</span>
+                <div class="poem-text">
+                    El rugido del león
+                    penetra en la roca
+                    y el cazador tiembla.
+                    
+                    El rocío de la mañana
+                    brilla en la hierba
+                    y se evapora.
+                    
+                    Todo es efímero
+                    como este poema
+                    que ahora escribo.
+                </div>
+                <span class="poem-culture">Haiku Japonés</span>
+            </div>
+            
+            <div class="poem-card">
+                <h3 class="poem-title">Canción del Exilio</h3>
+                <span class="poem-author">Por Léopold Sédar Senghor (Senegal, 1906-2001)</span>
+                <div class="poem-text">
+                    África, mi África,
+                    África de los orgullosos guerreros en las ancestrales sabanas,
+                    África que cantaba mi abuela.
+                    
+                    Te conjuro, mi negritud no es una piedra,
+                    su sordera se estrella contra el clamor del día,
+                    mi negritud no es una gota de agua muerta sobre el ojo muerto de la tierra.
+                    
+                    Es la tierra que rompe, el agua que vive,
+                    es el viento que incendia y fecunda.
+                </div>
+                <span class="poem-culture">Poesía Africana</span>
+            </div>
+            
+            <div class="poem-card">
+                <h3 class="poem-title">El Río de la Vida</h3>
+                <span class="poem-author">Por Rabindranath Tagore (India, 1861-1941)</span>
+                <div class="poem-text">
+                    El mismo río de la vida
+                    que corre por mis venas
+                    noche y día
+                    corre por el mundo
+                    y danza en medidas rítmicas.
+                    
+                    Es la misma vida que brota
+                    en alegría a través del polvo
+                    de la tierra
+                    en innumerables briznas de hierba
+                    y se rompe en tumultuosas olas
+                    de hojas y flores.
+                </div>
+                <span class="poem-culture">Poesía Bengalí</span>
+            </div>
+            
+            <div class="poem-card">
+                <h3 class="poem-title">Canto a los Andes</h3>
+                <span class="poem-author">Por César Vallejo (Perú, 1892-1938)</span>
+                <div class="poem-text">
+                    Andes de plata y nieve,
+                    cordillera de mis dolores antiguos,
+                    madre de cóndores y tempestades.
+                    
+                    En tus entrañas guardas
+                    el llanto de mis padres,
+                    el sudor de mis hermanos,
+                    la sangre de mis hijos.
+                    
+                    Pero también guardas
+                    la semilla del futuro
+                    que un día florecerá.
+                </div>
+                <span class="poem-culture">Poesía Andina</span>
+            </div>
+            
+            <div class="poem-card">
+                <h3 class="poem-title">El Viento del Desierto</h3>
+                <span class="poem-author">Por Nizar Qabbani (Siria, 1923-1998)</span>
+                <div class="poem-text">
+                    El viento del desierto
+                    lleva en su aliento
+                    el perfume de los oasis,
+                    el susurro de las palmeras,
+                    el gemido de los beduinos.
+                    
+                    Yo soy ese viento,
+                    nómada eterno,
+                    que escribe poemas
+                    con letras de arena
+                    que el tiempo borrará.
+                </div>
+                <span class="poem-culture">Poesía Árabe</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de culturas -->
+    <section id="culturas" class="cultures">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="color: #e8c7b4;">Explora las Culturas</h2>
+                <p style="color: rgba(255,255,255,0.8);">Descubre la riqueza poética de diferentes tradiciones</p>
+            </div>
+            
+            <div class="cultures-grid">
+                <div class="culture-card">
+                    <div class="culture-icon">🌎</div>
+                    <h3 class="culture-name">Indígena Americana</h3>
+                    <p>Poesía oral de las primeras naciones</p>
+                </div>
+                
+                <div class="culture-card">
+                    <div class="culture-icon">🎎</div>
+                    <h3 class="culture-name">Asiática</h3>
+                    <p>Haikus, tankas y poesía clásica</p>
+                </div>
+                
+                <div class="culture-card">
+                    <div class="culture-icon">🕌</div>
+                    <h3 class="culture-name">Árabe</h3>
+                    <p>Poesía beduina y sufí</p>
+                </div>
+                
+                <div class="culture-card">
+                    <div class="culture-icon">🌍</div>
+                    <h3 class="culture-name">Africana</h3>
+                    <p>Tradición oral y poesía moderna</p>
+                </div>
+                
+                <div class="culture-card">
+                    <div class="culture-icon">🏛️</div>
+                    <h3 class="culture-name">Europea</h3>
+                    <p>De los clásicos a la vanguardia</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de suscripción -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Únete a Nuestra Comunidad</h2>
+            <p>Recibe poemas multiculturales en tu correo cada semana y participa en nuestros encuentros virtuales con poetas de todo el mundo.</p>
+            
+            <form class="newsletter-form">
+                <input type="email" placeholder="Tu correo electrónico" required>
+                <button type="submit">Suscribirse</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">Voces del Mundo</div>
+            <ul class="footer-links">
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#poemas">Poemas</a></li>
+                <li><a href="#culturas">Culturas</a></li>
+                <li><a href="#autores">Autores</a></li>
+                <li><a href="#sobre-nosotros">Sobre Nosotros</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Voces del Mundo. Todos los derechos reservados.</p>
+                <p>Celebrando la diversidad a través de la poesía.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
